@@ -1,0 +1,14 @@
+module piso_tb;
+reg clk, rst, load;
+reg [3:0] din;
+wire dout;
+piso uut(clk, rst, load, din, dout);
+initial clk = 0;
+always #5 clk = ~clk;
+initial begin
+    rst = 1; load = 0; din = 4'b1011;
+    #10 rst = 0; load = 1;
+    #10 load = 0;
+    #50 $finish;
+end
+endmodule
