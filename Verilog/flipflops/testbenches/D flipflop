@@ -1,0 +1,15 @@
+module d_ff_tb;
+reg D, clk, rst;
+wire Q;
+d_ff uut(D, clk, rst, Q);
+initial clk = 0;
+always #5 clk = ~clk;
+initial begin
+    rst = 1; D = 0;
+    #10 rst = 0; D = 1;
+    #10 D = 0;
+    #10 D = 1;
+    #10 D = 0;
+    #10 $finish;
+end
+endmodule
