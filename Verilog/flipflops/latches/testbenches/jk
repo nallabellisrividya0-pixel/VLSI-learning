@@ -1,0 +1,12 @@
+module jk_latch_tb;
+reg J, K, en;
+wire Q;
+jk_latch uut(J, K, en, Q);
+initial begin
+    en = 1; J = 1; K = 0;
+    #10 J = 0; K = 0;
+    #10 J = 0; K = 1;
+    #10 en = 0;
+    #10 $finish;
+end
+endmodule
