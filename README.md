@@ -8,5 +8,4 @@ Hi,I'm an ECE student learning VLSI
 ##Goals
 -Learn verilog
 -Learn RTL Design
--Learn FPGA
 -Get a VLSI internship
