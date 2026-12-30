@@ -1,0 +1,13 @@
+module d_latch_tb;
+reg D, en;
+wire Q;
+d_latch uut(D, en, Q);
+initial begin
+    en = 1; D = 0;
+    #10 D = 1;
+    #10 D = 0;
+    #10 en = 0; D = 1;
+    #10 en = 1;
+    #10 $finish;
+end
+endmodule
