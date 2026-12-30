@@ -1,0 +1,13 @@
+module up_down_counter_tb;
+reg clk, rst, up;
+wire [3:0] q;
+up_down_counter uut(clk, rst, up, q);
+initial clk = 0;
+always #5 clk = ~clk;
+initial begin
+    rst = 1; up = 1;
+    #10 rst = 0;
+    #60 up = 0;
+    #60 $finish;
+end
+endmodule
